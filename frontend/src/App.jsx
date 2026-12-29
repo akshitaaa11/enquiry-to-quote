@@ -263,8 +263,10 @@ function Dashboard({ config }) {
         </main>
 
         <aside className="panel">
-          <QuotePanel result={result} error={error} pending={pending} fields={order.fields} />
-          <Reply result={result} hasFields={hasFields} pending={pending} />
+          <div className="panel-scroll">
+            <QuotePanel result={result} error={error} pending={pending} fields={order.fields} />
+            <Reply result={result} hasFields={hasFields} pending={pending} />
+          </div>
         </aside>
       </div>
     </div>
