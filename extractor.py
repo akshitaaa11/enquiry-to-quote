@@ -21,7 +21,7 @@ Return each field with:
   continuous piece of the message, keeping spelling mistakes. Null if value is null.
 
 Fields:
-- quantity: number of pieces, as a whole number. "a dozen" is 12.
+- quantity: number of pieces, as a whole number. "a pair" is 2.
 - material: printing material in standard form, such as PLA, PETG, ABS or TPU.
 - colour: plain English colour name, lower case.
 - size: dimensions with units, as the customer stated them.
@@ -29,14 +29,14 @@ Fields:
   "20 March". Do not convert relative days to dates.
 
 Rules:
-- Never guess. "a few pieces", "strong plastic" and "ASAP" are not values.
+- Never guess. "some pieces", "something sturdy" and "soon" are not values.
 - If the customer corrects themselves, use the correction.
 - If two statements conflict and neither is clearly final, return null.
 
 Reply with only a JSON object in this shape:
-{"quantity": {"value": 12, "evidence": "a dozen"},
+{"quantity": {"value": 2, "evidence": "a pair"},
  "material": {"value": null, "evidence": null},
- "colour": {"value": "black", "evidence": "blak"},
+ "colour": {"value": "purple", "evidence": "purpel"},
  "size": {"value": null, "evidence": null},
  "deadline": {"value": null, "evidence": null}}
 """
