@@ -1,9 +1,9 @@
 import { CircleAlert, Info } from "lucide-react";
 import { useId } from "react";
 
-export function Card({ id, step, title, description, action, children }) {
+export function Card({ id, step, title, description, action, className = "card", children }) {
   return (
-    <section className="card" id={id} aria-labelledby={`${id}-title`}>
+    <section className={className} id={id} aria-labelledby={`${id}-title`}>
       <header className="card-head">
         {step && <span className="step-number">{step}</span>}
         <div>

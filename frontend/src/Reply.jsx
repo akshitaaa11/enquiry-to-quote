@@ -22,14 +22,14 @@ function Draft({ draft, isQuote, pending }) {
       <div className="reply-kind">{isQuote ? "Quote" : "Asking for missing details"}</div>
       <textarea
         aria-label="Draft reply"
-        rows={isQuote ? 17 : 11}
+        rows={isQuote ? 14 : 10}
         value={text}
         onChange={(event) => {
           setText(event.target.value);
           setCopyState("");
         }}
       />
-      <div className="message-actions">
+      <div className="actions">
         <p>Changing the order, plate or rates rebuilds this draft and replaces your edits.</p>
         {isApproved ? (
           <button className="primary approved" onClick={copy} disabled={pending}>
@@ -61,6 +61,7 @@ export default function Reply({ result, hasFields, pending }) {
     <Card
       id="reply"
       step="3"
+      className="reply"
       title="Reply"
       description="Edit the draft, then approve it. The app never sends anything."
     >

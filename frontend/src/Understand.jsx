@@ -1,6 +1,6 @@
-import { Check, LoaderCircle, PenLine, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
+import { CircleCheck, LoaderCircle, PenLine, Sparkles, TriangleAlert } from "lucide-react";
 import { FIELDS } from "./labels.js";
-import { Card, Input, Notice, NumberInput } from "./ui.jsx";
+import { Card, Notice } from "./ui.jsx";
 
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -32,7 +32,7 @@ function Evidence({ message, evidence }) {
           names.length ? (
             <mark key={index} data-field={names[0]}>
               {text}
-              <small>{names.map((name) => FIELDS[name]).join(" + ")}</small>
+              <small>{names.map((name) => FIELDS[name].label).join(" + ")}</small>
             </mark>
           ) : (
             <span key={index}>{text}</span>
@@ -43,102 +43,121 @@ function Evidence({ message, evidence }) {
   );
 }
 
-export default function Understand({ config, order, busy, onMessage, onExtract, onSample, onReset, onField }) {
+const STATUS = {
+  found: { text: "Found", icon: CircleCheck },
+  missing: { text: "Missing", icon: TriangleAlert },
+  edited: { text: "Entered by you", icon: PenLine },
+};
+
+function FieldRow({ name, value, status, words, onChange }) {
+  const { label, icon: Icon } = FIELDS[name];
+  const { text, icon: StatusIcon } = STATUS[status] ?? {};
+  const number = name === "quantity" && { type: "number", min: 1, inputMode: "numeric" };
+  return (
+    <div className="row">
+      <label htmlFor={`field-${name}`} className="tag" data-field={name}>
+        <Icon size={17} aria-hidden /> {label}
+      </label>
+      <input
+        id={`field-${name}`}
+        autoComplete="off"
+        maxLength={100}
+        placeholder="Type here"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onWheel={(event) => event.currentTarget.blur()}
+        aria-describedby={`status-${name}`}
+        {...number}
+      />
+      <span className="words">{words && `“${words}”`}</span>
+      <span className={`state ${status}`} id={`status-${name}`}>
+        {text && <StatusIcon size={17} aria-hidden />} {text}
+      </span>
+    </div>
+  );
+}
+
+export default function Understand({ config, order, busy, onMessage, onExtract, onField }) {
   const { message, analysed, extracted, fields, sample, notice } = order;
-  const evidence = {};
-  const notes = {};
   // A fresh page has nothing missing yet.
   const started = analysed !== null || Object.values(fields).some((value) => value.trim());
+  const evidence = {};
+  const statuses = {};
   for (const name of Object.keys(FIELDS)) {
     const value = fields[name].trim();
     const found = extracted[name];
     if (!value) {
-      notes[name] = started && { tone: "missing", note: <><TriangleAlert size={13} aria-hidden /> Missing</> };
+      statuses[name] = started ? "missing" : "";
     } else if (found?.value != null && String(found.value) === value) {
       evidence[name] = found.evidence;
-      notes[name] = { tone: "found", note: <><Check size={13} aria-hidden /> From “{found.evidence}”</> };
+      statuses[name] = "found";
     } else {
-      notes[name] = { tone: "", note: <><PenLine size={13} aria-hidden /> Entered by you</> };
+      statuses[name] = "edited";
     }
   }
 
   return (
-    <Card
-      id="understand"
-      step="1"
-      title="Understand"
-      description="Paste the customer's message, then check the details found in it."
-      action={
-        <button className="quiet" onClick={onReset}>
-          <RotateCcw size={15} aria-hidden /> Start over
-        </button>
-      }
-    >
-      <div className="samples">
-        {config.samples.map((item) => (
-          <button key={item.name} aria-pressed={sample === item.name} onClick={() => onSample(item)}>
-            <span>Saved sample</span>
-            {item.name}
-          </button>
-        ))}
-      </div>
-
-      <div className="message-box">
-        <label htmlFor="message">Customer message</label>
-        <textarea
-          id="message"
-          rows={4}
-          maxLength={5000}
-          value={message}
-          onChange={(event) => onMessage(event.target.value)}
-          placeholder="Hi, need 50 pcs of this in black PLA, by Friday. What will it cost?"
-        />
-        <div className="message-actions">
-          <p>{config.ai_ready ? "Sent to Groq when you extract. Leave out personal data." : "No Groq key is set up. Use a sample or type the details below."}</p>
-          <button className="primary" onClick={onExtract} disabled={busy || !message.trim()}>
-            {busy ? <LoaderCircle size={16} className="spin" aria-hidden /> : <Sparkles size={16} aria-hidden />}
-            {busy ? "Reading…" : "Extract details"}
-          </button>
+    <>
+      <Card
+        id="understand"
+        step="1"
+        title="Understand"
+        description="Paste the customer's message, then check the details found in it."
+      >
+        <div>
+          <textarea
+            aria-label="Customer message"
+            rows={3}
+            maxLength={5000}
+            value={message}
+            onChange={(event) => onMessage(event.target.value)}
+            placeholder="Hi, need 50 pcs of this in black PLA, by Friday. What will it cost?"
+          />
+          <div className="actions">
+            <p>
+              {config.ai_ready
+                ? "Sent to Groq when you extract. Leave out personal data."
+                : "No Groq key is set up. Use a sample or type the details below."}
+            </p>
+            <button className="primary" onClick={onExtract} disabled={busy || !message.trim()}>
+              {busy ? <LoaderCircle size={17} className="spin" aria-hidden /> : <Sparkles size={17} aria-hidden />}
+              {busy ? "Reading…" : "Extract details"}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {notice && <Notice tone="warning">{notice}</Notice>}
-      {analysed !== null && analysed !== message && (
-        <Notice tone="warning">
-          The message has changed since the details were filled in. Extract again, or check each one.
-        </Notice>
-      )}
-      {sample && (
-        <Notice>
-          <strong>Saved sample.</strong> These details were prepared by hand. No AI call was made.
-        </Notice>
-      )}
-      {analysed && Object.keys(evidence).length > 0 && <Evidence message={analysed} evidence={evidence} />}
-
-      <div className="field-grid">
-        {Object.entries(FIELDS).map(([name, label]) =>
-          name === "quantity" ? (
-            <NumberInput
-              key={name}
-              label={label}
-              min="1"
-              inputMode="numeric"
-              value={fields[name]}
-              onChange={(value) => onField(name, value)}
-              {...notes[name]}
-            />
-          ) : (
-            <Input
-              key={name}
-              label={label}
-              maxLength={100}
-              value={fields[name]}
-              onChange={(event) => onField(name, event.target.value)}
-              {...notes[name]}
-            />
-          ),
+        {notice && <Notice tone="warning">{notice}</Notice>}
+        {analysed !== null && analysed !== message && (
+          <Notice tone="warning">
+            The message has changed since the details were filled in. Extract again, or check each one.
+          </Notice>
         )}
-      </div>
-    </Card>
+        {sample && (
+          <Notice>
+            <strong>Saved sample.</strong> These details were prepared by hand. No AI call was made.
+          </Notice>
+        )}
+        {analysed && Object.keys(evidence).length > 0 && <Evidence message={analysed} evidence={evidence} />}
+      </Card>
+
+      <section className="rows" aria-label="Order details">
+        <div className="row-head" aria-hidden>
+          <span>Detail</span>
+          <span>Value</span>
+          <span>Customer's words</span>
+          <span>Status</span>
+        </div>
+        {Object.keys(FIELDS).map((name) => (
+          <FieldRow
+            key={name}
+            name={name}
+            value={fields[name]}
+            status={statuses[name]}
+            words={evidence[name]}
+            onChange={(value) => onField(name, value)}
+          />
+        ))}
+      </section>
+    </>
   );
 }

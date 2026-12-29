@@ -1,9 +1,11 @@
+import { CalendarDays, Hash, Layers, Palette, Ruler } from "lucide-react";
+
 export const FIELDS = {
-  quantity: "Quantity",
-  material: "Material",
-  colour: "Colour",
-  size: "Size",
-  deadline: "Deadline",
+  quantity: { label: "Quantity", icon: Hash },
+  material: { label: "Material", icon: Layers },
+  colour: { label: "Colour", icon: Palette },
+  size: { label: "Size", icon: Ruler },
+  deadline: { label: "Deadline", icon: CalendarDays },
 };
 
 export const PLATE = {
@@ -21,7 +23,7 @@ export const RATES = {
   markup_percent: { label: "Markup", unit: "%" },
 };
 
-export const inputLabel = (name) => FIELDS[name] ?? PLATE[name] ?? RATES[name]?.label ?? name;
+export const inputLabel = (name) => FIELDS[name]?.label ?? PLATE[name] ?? RATES[name]?.label ?? name;
 
 /** Turn the text in a number box into a number, or null when it is empty. */
 export const toNumber = (text) => (String(text).trim() === "" ? null : Number(text));

@@ -1,7 +1,9 @@
+import { Calculator, MessageSquareText, RotateCcw, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import Calculate from "./Calculate.jsx";
 import { FIELDS, inputLabel, toNumber, toText } from "./labels.js";
+import CostFlow from "./CostFlow.jsx";
 import QuotePanel from "./QuotePanel.jsx";
 import Reply from "./Reply.jsx";
 import { Notice } from "./ui.jsx";
@@ -186,57 +188,85 @@ function Dashboard({ config }) {
   const { result, error } = quoteState;
   const hasFields = Object.values(order.fields).some((value) => value.trim());
   const steps = [
-    { id: "understand", name: "Understand", done: Boolean(order.fields.quantity && order.fields.material.trim()) },
-    { id: "calculate", name: "Calculate", done: Boolean(result?.quote) },
-    { id: "reply", name: "Reply", done: false },
+    {
+      id: "understand",
+      name: "Understand",
+      icon: MessageSquareText,
+      done: Boolean(order.fields.quantity && order.fields.material.trim()),
+    },
+    { id: "calculate", name: "Calculate", icon: Calculator, done: Boolean(result?.quote) },
+    { id: "reply", name: "Reply", icon: Send, done: false },
   ];
+  const current = steps.find((step) => !step.done).id;
 
   return (
     <div className="shell">
       <nav className="rail" aria-label="Steps">
-        <div className="brand">
-          <img src="/favicon.svg" alt="" width="34" height="34" />
-          <h1>Enquiry to Quote</h1>
-        </div>
+        <img src="/favicon.svg" alt="" width="50" height="50" />
         <ol>
-          {steps.map((step, index) => (
-            <li key={step.id} className={step.done ? "done" : ""}>
-              <a href={`#${step.id}`}>
-                <span>{index + 1}</span>
-                {step.name}
+          {steps.map(({ id, name, icon: Icon }) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={id === current ? "step" : undefined}>
+                <span>
+                  <Icon size={21} aria-hidden />
+                </span>
+                {name}
               </a>
             </li>
           ))}
         </ol>
-        <p className="rail-note">AI reads the text. Python does the maths. You approve the reply.</p>
-        <p className={`status ${config.ai_ready ? "on" : ""}`}>{config.ai_ready ? "Groq key set" : "Manual mode, no key"}</p>
       </nav>
 
-      <main className="work">
-        <Understand
-          config={config}
-          order={order}
-          busy={busy}
-          onMessage={(message) => patch({ message })}
-          onExtract={extract}
-          onSample={loadSample}
-          onReset={reset}
-          onField={setField}
-        />
-        <Calculate
-          order={order}
-          rates={rates}
-          onFile={readFile}
-          onPlate={(name, value) => setOrder((now) => ({ ...now, plate: { ...now.plate, [name]: value } }))}
-          onConversion={(name, value) =>
-            setOrder((now) => ({ ...now, conversion: { ...now.conversion, [name]: value } }))
-          }
-          onRate={(name, value) => setRates((now) => ({ ...now, [name]: value }))}
-        />
-        <Reply result={result} hasFields={hasFields} pending={pending} />
-      </main>
+      <div className="stage">
+        <main className="work">
+          <header className="top">
+            <h1>Enquiry to Quote</h1>
+            <p className={`key-state ${config.ai_ready ? "on" : ""}`}>
+              {config.ai_ready ? "Groq key set" : "Manual mode, no key"}
+            </p>
+            <button className="round" onClick={reset}>
+              <RotateCcw size={18} aria-hidden /> Start over
+            </button>
+          </header>
 
-      <QuotePanel result={result} error={error} pending={pending} />
+          <div className="samples">
+            {config.samples.map((sample) => (
+              <button key={sample.name} aria-pressed={order.sample === sample.name} onClick={() => loadSample(sample)}>
+                <span>
+                  <small>Saved sample</small>
+                  {sample.name}
+                </span>
+                <b>{order.sample === sample.name ? "Open" : "Try"}</b>
+              </button>
+            ))}
+          </div>
+
+          <Understand
+            config={config}
+            order={order}
+            busy={busy}
+            onMessage={(message) => patch({ message })}
+            onExtract={extract}
+            onField={setField}
+          />
+          <Calculate
+            order={order}
+            rates={rates}
+            onFile={readFile}
+            onPlate={(name, value) => setOrder((now) => ({ ...now, plate: { ...now.plate, [name]: value } }))}
+            onConversion={(name, value) =>
+              setOrder((now) => ({ ...now, conversion: { ...now.conversion, [name]: value } }))
+            }
+            onRate={(name, value) => setRates((now) => ({ ...now, [name]: value }))}
+          />
+          {!error && result?.quote && <CostFlow quote={result.quote} pending={pending} />}
+        </main>
+
+        <aside className="panel">
+          <QuotePanel result={result} error={error} pending={pending} fields={order.fields} />
+          <Reply result={result} hasFields={hasFields} pending={pending} />
+        </aside>
+      </div>
     </div>
   );
 }
