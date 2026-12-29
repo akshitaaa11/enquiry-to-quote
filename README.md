@@ -1,10 +1,11 @@
 # Enquiry-to-Quote for 3D Printing Shops
 
+**Live demo: [enquiry-to-quote-m4p1.onrender.com](https://enquiry-to-quote-m4p1.onrender.com)**
+
 Turns a messy customer message and a sliced G-code file into an itemised quote and a draft reply.
 
 **AI reads the text. Python does the maths. A person approves the reply.**
 
-- Live demo: `ADD_LINK`
 - Screenshot: `ADD_SCREENSHOT`
 
 ## The problem
