@@ -6,7 +6,7 @@ Turns a messy customer message and a sliced G-code file into an itemised quote a
 
 **AI reads the text. Python does the maths. A person approves the reply.**
 
-- Screenshot: `ADD_SCREENSHOT`
+![The dashboard with the Complete sample loaded](docs/screenshot.png)
 
 ## The problem
 
@@ -117,8 +117,8 @@ The script makes 20 Groq calls and lists every mistake. Case and spacing are ign
 Requires Python 3.11 or later and [Node.js](https://nodejs.org) 22 or later. A [Groq](https://console.groq.com) API key, available on its free plan, is needed only for automatic extraction.
 
 ```bash
-git clone ADD_REPO_URL
-cd ADD_REPO_NAME
+git clone https://github.com/akshitaaa11/enquiry-to-quote.git
+cd enquiry-to-quote
 pip install -r requirements.txt
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -172,6 +172,7 @@ frontend/            React dashboard
 data/enquiries.json  Test enquiries and expected answers
 samples/             Sample G-code files and the three saved samples
 tests/               Unit and API tests
+docs/                README screenshot
 requirements.txt     Pinned Python dependencies
 .env.example         Template for the key and model
 Dockerfile           Builds and runs the whole app
