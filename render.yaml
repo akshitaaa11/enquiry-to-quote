@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: enquiry-to-quote
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false # asked for in the Render dashboard, never stored here
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b

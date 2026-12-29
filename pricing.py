@@ -1,4 +1,4 @@
-"""Quote calculation. Plain arithmetic, no AI and no Streamlit."""
+"""Quote calculation. Plain arithmetic, no AI."""
 
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal

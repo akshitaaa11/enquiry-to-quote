@@ -70,3 +70,14 @@ def test_saved_samples_pass_the_evidence_check():
     assert len(samples) == 3
     for sample in samples:
         assert check_evidence(sample["fields"], sample["message"]).model_dump() == sample["fields"]
+
+
+def test_settings_come_from_the_env_file(monkeypatch, tmp_path):
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    monkeypatch.delenv("GROQ_API_KEY")
+    monkeypatch.setenv("GROQ_MODEL", "")
+    monkeypatch.delenv("GROQ_MODEL")
+    monkeypatch.setattr(extractor, "ENV_FILE", tmp_path / ".env")
+    assert extractor.load_settings() == (None, None)
+    (tmp_path / ".env").write_text("GROQ_API_KEY=abc\nGROQ_MODEL=some/model\n")
+    assert extractor.load_settings() == ("abc", "some/model")

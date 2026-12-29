@@ -1,7 +1,8 @@
 # Secrets: never commit these
-.streamlit/secrets.toml
 .env
 .env.*
+!.env.example
+.streamlit/secrets.toml
 
 # Python
 __pycache__/
@@ -9,6 +10,10 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# Frontend
+node_modules/
+frontend/dist/
 
 # OS and editors
 .DS_Store

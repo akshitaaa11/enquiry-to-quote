@@ -5,11 +5,15 @@ to accept them: a value whose evidence is not in the message is missing.
 """
 
 import json
+import os
+from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError, field_validator
 
 FIELDS = ("quantity", "material", "colour", "size", "deadline")
 MAX_QUANTITY = 1_000_000
+ENV_FILE = Path(__file__).parent / ".env"
 
 PROMPT = """You extract order details from messages sent to a 3D printing shop.
 Messages may be in English, Hindi or Hinglish and may contain spelling mistakes.
@@ -127,14 +131,9 @@ def extract(message: str, api_key: str | None, model: str | None, client=None) -
 
 
 def load_settings() -> tuple[str | None, str | None]:
-    """Read the key and model from Streamlit secrets, or (None, None)."""
-    try:
-        import streamlit as st
-
-        key, model = st.secrets.get("GROQ_API_KEY"), st.secrets.get("GROQ_MODEL")
-    except Exception:  # no secrets file, or one that is not valid TOML
-        return None, None
-    return str(key or "").strip() or None, str(model or "").strip() or None
+    """Read the key and model from the environment or .env, or (None, None)."""
+    load_dotenv(ENV_FILE)
+    return tuple(os.environ.get(name, "").strip() or None for name in ("GROQ_API_KEY", "GROQ_MODEL"))
 
 
 def _explain(error: Exception) -> str:

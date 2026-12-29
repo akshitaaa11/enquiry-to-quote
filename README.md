@@ -36,7 +36,7 @@ flowchart LR
 5. **Quote.** A plain Python function calculates the price using the shop's own rates.
 6. **Reply.** If quantity or material is missing, the draft asks for the missing details and gives no price. Otherwise it is a quote, which also asks for any missing colour, size or deadline. The user edits and approves it, then copies it. The app never sends anything.
 
-The screen has three steps: **Understand**, **Calculate** and **Reply**. Three buttons marked "Saved sample" (complete, missing details and Hinglish) show the whole flow without an API key. Their details were prepared by hand, not by the model.
+The dashboard has three steps: **Understand**, **Calculate** and **Reply**. Three buttons marked "Saved sample" (complete, missing details and Hinglish) show the whole flow without an API key. Their details were prepared by hand, not by the model.
 
 ## Pricing
 
@@ -113,50 +113,68 @@ The script makes 20 Groq calls and lists every mistake. Case and spacing are ign
 
 ## Run it locally
 
-Requires Python 3.11 or later. A [Groq](https://console.groq.com) API key, available on its free plan, is needed only for automatic extraction.
+Requires Python 3.11 or later and [Node.js](https://nodejs.org) 22 or later. A [Groq](https://console.groq.com) API key, available on its free plan, is needed only for automatic extraction.
 
 ```bash
 git clone ADD_REPO_URL
 cd ADD_REPO_NAME
 pip install -r requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
 ```
 
-Create `.streamlit/secrets.toml`. Do not commit this file. Groq retires models from time to time, so check its [model list](https://console.groq.com/docs/models) if the name below stops working.
+Make a copy of `.env.example` named `.env` and put your key in it. Git ignores `.env`, so it is never committed.
 
-```toml
-GROQ_API_KEY = "your-key"
-GROQ_MODEL = "openai/gpt-oss-120b"
+```text
+GROQ_API_KEY=your-key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
+
+Groq retires models from time to time. If this one stops working, choose another from its [model list](https://console.groq.com/docs/models).
 
 ```bash
-streamlit run app.py
-pytest
+python -m uvicorn server:app
 ```
+
+Open http://127.0.0.1:8000. Restart the server after changing `.env`.
 
 Without a key, or if the API fails, the app still works: the order fields are filled in by hand.
 
-## Deploy on Streamlit Community Cloud
+To run the tests:
+
+```bash
+python -m pytest
+```
+
+To work on the interface, keep the server running, start `npm --prefix frontend run dev` in a second terminal and open the address it prints.
+
+## Deploy
+
+The `Dockerfile` builds the page and runs the server, so any host that accepts a Dockerfile will do. `render.yaml` sets it up on [Render](https://render.com):
 
 1. Push the repository to GitHub.
-2. At [share.streamlit.io](https://share.streamlit.io), create an app from the repository with `app.py` as the main file.
-3. In the advanced settings, choose Python 3.11 or later and paste the two lines from `secrets.toml` into **Secrets**.
+2. In Render, choose **New > Blueprint** and select the repository and branch.
+3. Enter `GROQ_API_KEY` when Render asks for it.
 
 Anyone who can open the app uses your Groq quota. When the limit is reached, the app falls back to manual entry.
 
 ## Project structure
 
 ```text
-app.py               Streamlit interface
+server.py            Web API, also serves the built page
 extractor.py         LLM extraction and evidence check
 gcode_parser.py      Reads time and filament from G-code
 pricing.py           Quote calculation
 reply.py             Draft reply templates
 evaluate.py          Runs the 20-enquiry evaluation
+frontend/            React dashboard
 data/enquiries.json  Test enquiries and expected answers
 samples/             Sample G-code files and the three saved samples
-tests/               Unit tests and tests of the full app
-requirements.txt     Pinned dependencies
-.streamlit/          Theme and upload limit (secrets.toml is ignored by Git)
+tests/               Unit and API tests
+requirements.txt     Pinned Python dependencies
+.env.example         Template for the key and model
+Dockerfile           Builds and runs the whole app
+render.yaml          Render settings
 ```
 
 ## Design decisions
@@ -181,4 +199,4 @@ requirements.txt     Pinned dependencies
 
 ## Built with
 
-Python, Streamlit, Groq API and pytest. Developed with help from Claude Code.
+Python, FastAPI, React, Groq API and pytest. Developed with help from Claude Code.

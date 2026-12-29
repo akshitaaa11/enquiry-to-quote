@@ -46,7 +46,7 @@ def main() -> int:
         return 1
     key, model = load_settings()
     if not (key and model):
-        print("Not run: add GROQ_API_KEY and GROQ_MODEL to .streamlit/secrets.toml.")
+        print("Not run: add GROQ_API_KEY and GROQ_MODEL to the .env file.")
         return 1
 
     enquiries = data["enquiries"]
