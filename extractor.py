@@ -23,6 +23,9 @@ Return each field with:
 - value: the detail, or null if the customer did not state it
 - evidence: the exact words it came from, copied character for character as one
   continuous piece of the message, keeping spelling mistakes. Null if value is null.
+  Copy only the words that state the detail, with its unit if there is one. Leave
+  out labels and surrounding words: from "colour: teal" copy "teal", from
+  "size 22 mm" copy "22 mm", from "qty - 70 units" copy "70 units".
 
 Fields:
 - quantity: number of pieces, as a whole number. "a pair" is 2.
