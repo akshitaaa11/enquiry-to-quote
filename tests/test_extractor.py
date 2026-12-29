@@ -18,12 +18,12 @@ GOOD = {
 
 
 def fake_client(text=None, error=None):
-    def generate_content(**kwargs):
+    def create(**kwargs):
         if error:
             raise error
-        return SimpleNamespace(text=text)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))])
 
-    return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
 
 
 def test_supported_fields_are_kept():

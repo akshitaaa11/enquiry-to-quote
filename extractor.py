@@ -32,6 +32,13 @@ Rules:
 - Never guess. "a few pieces", "strong plastic" and "ASAP" are not values.
 - If the customer corrects themselves, use the correction.
 - If two statements conflict and neither is clearly final, return null.
+
+Reply with only a JSON object in this shape:
+{"quantity": {"value": 12, "evidence": "a dozen"},
+ "material": {"value": null, "evidence": null},
+ "colour": {"value": "black", "evidence": "blak"},
+ "size": {"value": null, "evidence": null},
+ "deadline": {"value": null, "evidence": null}}
 """
 
 
@@ -92,35 +99,30 @@ def check_evidence(raw: dict, message: str) -> Extraction:
 
 
 def extract(message: str, api_key: str | None, model: str | None, client=None) -> Extraction:
-    """Extract fields with Gemini. Raises ExtractionError on any failure."""
+    """Extract fields with Groq. Raises ExtractionError on any failure."""
     if not message.strip():
         raise ExtractionError("Paste a customer message first.")
     if client is None and not (api_key and model):
-        raise ExtractionError("No Gemini key and model are set up.")
+        raise ExtractionError("No Groq key and model are set up.")
 
     try:
-        from google import genai
-        from google.genai import types
-
         if client is None:
-            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30_000))
-        response = client.models.generate_content(
+            from groq import Groq
+
+            client = Groq(api_key=api_key, timeout=30, max_retries=1)
+        response = client.chat.completions.create(
             model=model,
-            contents=message,
-            config=types.GenerateContentConfig(
-                system_instruction=PROMPT,
-                response_mime_type="application/json",
-                response_schema=Extraction,
-            ),
+            messages=[{"role": "system", "content": PROMPT}, {"role": "user", "content": message}],
+            response_format={"type": "json_object"},
         )
-        raw = json.loads(response.text or "")
+        raw = json.loads(response.choices[0].message.content or "")
     except json.JSONDecodeError:
-        raise ExtractionError("Gemini did not return a usable answer.") from None
+        raise ExtractionError("Groq did not return a usable answer.") from None
     except Exception as error:  # network, auth, quota, SDK: all lead to manual entry
         raise ExtractionError(_explain(error)) from None
 
     if not isinstance(raw, dict):
-        raise ExtractionError("Gemini did not return a usable answer.")
+        raise ExtractionError("Groq did not return a usable answer.")
     return check_evidence(raw, message)
 
 
@@ -129,7 +131,7 @@ def load_settings() -> tuple[str | None, str | None]:
     try:
         import streamlit as st
 
-        key, model = st.secrets.get("GEMINI_API_KEY"), st.secrets.get("GEMINI_MODEL")
+        key, model = st.secrets.get("GROQ_API_KEY"), st.secrets.get("GROQ_MODEL")
     except Exception:  # no secrets file, or one that is not valid TOML
         return None, None
     return str(key or "").strip() or None, str(model or "").strip() or None
@@ -137,11 +139,13 @@ def load_settings() -> tuple[str | None, str | None]:
 
 def _explain(error: Exception) -> str:
     """Describe a failure without repeating its text, which could hold details."""
-    code = getattr(error, "code", None)
+    code = getattr(error, "status_code", None)
     if code == 429:
-        return "The Gemini usage limit was reached."
+        return "The Groq usage limit was reached."
+    if code == 400 and "json_validate_failed" in str(error):
+        return "Groq did not return a usable answer."
     if code in (400, 401, 403):
-        return "Gemini rejected the request. Check the API key and model name."
+        return "Groq rejected the request. Check the API key and model name."
     if code == 404:
-        return "Gemini does not recognise the model name."
-    return "Gemini could not be reached."
+        return "Groq does not recognise the model name."
+    return "Groq could not be reached."

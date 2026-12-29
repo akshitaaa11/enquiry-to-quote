@@ -103,17 +103,17 @@ The files in `samples/` are short, handwritten examples of each format, not real
 
 **What it got wrong:** `TODO: describe real failures from the evaluation run`
 
-To run it, add a Gemini key as described below. Then:
+To run it, add a Groq key as described below. Then:
 
 ```bash
 python evaluate.py
 ```
 
-The script makes 20 Gemini calls and lists every mistake. Case and spacing are ignored when answers are compared, and some fields accept more than one wording. If any call still fails after retries, it prints no score.
+The script makes 20 Groq calls and lists every mistake. Case and spacing are ignored when answers are compared, and some fields accept more than one wording. If any call still fails after retries, it prints no score.
 
 ## Run it locally
 
-Requires Python 3.11 or later. A Gemini API key is needed only for automatic extraction.
+Requires Python 3.11 or later. A [Groq](https://console.groq.com) API key, available on its free plan, is needed only for automatic extraction.
 
 ```bash
 git clone ADD_REPO_URL
@@ -121,11 +121,11 @@ cd ADD_REPO_NAME
 pip install -r requirements.txt
 ```
 
-Create `.streamlit/secrets.toml`. Do not commit this file.
+Create `.streamlit/secrets.toml`. Do not commit this file. Groq retires models from time to time, so check its [model list](https://console.groq.com/docs/models) if the name below stops working.
 
 ```toml
-GEMINI_API_KEY = "your-key"
-GEMINI_MODEL = "your-model-name"
+GROQ_API_KEY = "your-key"
+GROQ_MODEL = "openai/gpt-oss-120b"
 ```
 
 ```bash
@@ -141,7 +141,7 @@ Without a key, or if the API fails, the app still works: the order fields are fi
 2. At [share.streamlit.io](https://share.streamlit.io), create an app from the repository with `app.py` as the main file.
 3. In the advanced settings, choose Python 3.11 or later and paste the two lines from `secrets.toml` into **Secrets**.
 
-Anyone who can open the app uses your Gemini quota, so set a usage limit on the key or keep the app private.
+Anyone who can open the app uses your Groq quota. When the limit is reached, the app falls back to manual entry.
 
 ## Project structure
 
@@ -171,7 +171,7 @@ requirements.txt     Pinned dependencies
 - The evidence check proves the words are in the message, not that they were understood correctly.
 - The evaluation set is small and made up for this project, so real customer messages may give different results.
 - It does not check whether a part can be printed or a deadline can be met.
-- Customer messages are sent to an external LLM provider, so avoid entering personal data in the demo.
+- Customer messages are sent to Groq, an external LLM provider, so avoid entering personal data in the demo.
 
 ## Next steps
 
@@ -181,4 +181,4 @@ requirements.txt     Pinned dependencies
 
 ## Built with
 
-Python, Streamlit, Gemini API and pytest. Developed with help from Claude Code.
+Python, Streamlit, Groq API and pytest. Developed with help from Claude Code.

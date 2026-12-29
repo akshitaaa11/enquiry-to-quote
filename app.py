@@ -220,7 +220,7 @@ def render_understand() -> dict:
             height=130,
             max_chars=5000,
             placeholder="Hi, need 50 pcs of this in black PLA, by Friday. What will it cost?",
-            help="The message is sent to Google Gemini when you extract details. Leave out personal data.",
+            help="The message is sent to Groq when you extract details. Leave out personal data.",
         )
         extract_column, clear_column = st.columns([2, 1])
         extract_column.button("Extract details", type="primary", on_click=run_extraction, width="stretch")
@@ -463,7 +463,7 @@ def main() -> None:
     st.title("Enquiry to Quote")
     st.markdown("For 3D printing shops. AI reads the text, Python does the maths, and you approve the reply.")
     if not all(load_settings()):
-        st.info("No Gemini key is set up. Try a saved sample, or fill in the details by hand.")
+        st.info("No Groq key is set up. Try a saved sample, or fill in the details by hand.")
 
     fields = render_understand()
     quote = render_calculate(fields)

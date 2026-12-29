@@ -1,4 +1,4 @@
-"""Scores the extractor on data/enquiries.json using real Gemini calls.
+"""Scores the extractor on data/enquiries.json using real Groq calls.
 
 Refuses to run until the enquiries are approved, and prints no score unless
 every enquiry was answered.
@@ -46,7 +46,7 @@ def main() -> int:
         return 1
     key, model = load_settings()
     if not (key and model):
-        print("Not run: add GEMINI_API_KEY and GEMINI_MODEL to .streamlit/secrets.toml.")
+        print("Not run: add GROQ_API_KEY and GROQ_MODEL to .streamlit/secrets.toml.")
         return 1
 
     enquiries = data["enquiries"]
