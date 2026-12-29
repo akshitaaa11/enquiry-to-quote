@@ -1,6 +1,6 @@
 {
-  "approved": false,
-  "note": "Draft for review. A list means any of those answers is correct. null means the field should be marked missing. Set approved to true once reviewed.",
+  "approved": true,
+  "note": "Reviewed and approved. A list means any of those answers is correct. null means the field should be marked missing.",
   "enquiries": [
     {
       "id": 1,

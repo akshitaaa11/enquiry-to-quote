@@ -90,7 +90,7 @@ The files in `samples/` are short, handwritten examples of each format, not real
 
 ## Evaluation
 
-**Not run yet.** The test set has 20 enquiries with 5 fields each, giving 100 fields. The enquiries were drafted with Claude Code and are waiting for my review. They include missing details, spelling mistakes, Hinglish and conflicting instructions.
+**Not run yet.** The test set has 20 enquiries with 5 fields each, giving 100 fields. The enquiries were drafted with Claude Code and approved by me. They include missing details, spelling mistakes, Hinglish and conflicting instructions.
 
 | Field | Correct out of 20 |
 |---|---|
@@ -103,7 +103,7 @@ The files in `samples/` are short, handwritten examples of each format, not real
 
 **What it got wrong:** `TODO: describe real failures from the evaluation run`
 
-To run it, review `data/enquiries.json`, set `"approved"` to `true`, and add a Gemini key as described below. Then:
+To run it, add a Gemini key as described below. Then:
 
 ```bash
 python evaluate.py
