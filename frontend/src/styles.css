@@ -1,5 +1,4 @@
 :root {
-  --backdrop: #cbdae7;
   --charcoal: #2c2c2e;
   --stage: #f6f6f6;
   --panel: #e9e9ec;
@@ -19,7 +18,7 @@
   font-family: "Urbanist Variable", system-ui, sans-serif;
   font-weight: 500;
   color: var(--ink);
-  background: var(--backdrop);
+  background: var(--stage);
 }
 
 * { box-sizing: border-box; }
@@ -44,18 +43,15 @@ h3 { font-size: 1.02rem; font-weight: 650; }
 .shell {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
-  width: min(1500px, 100% - 56px);
-  height: calc(100vh - 56px);
-  margin: 28px auto;
-  border-radius: 32px;
+  height: 100vh;
+  height: 100dvh;
   background: var(--charcoal);
-  box-shadow: 0 34px 60px -26px #3d526680;
 }
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
   min-height: 0;
-  border-radius: 32px;
+  border-radius: 32px 0 0 32px;
   background: var(--stage);
   overflow: hidden;
 }
@@ -211,15 +207,15 @@ mark small { margin-left: 6px; font-size: 0.76rem; font-weight: 700; }
 
 @media (max-width: 1240px) {
   html { scroll-behavior: smooth; }
-  .shell { height: auto; width: calc(100% - 32px); margin: 16px auto; grid-template-columns: 92px minmax(0, 1fr); }
+  .shell { height: auto; min-height: 100vh; grid-template-columns: 92px minmax(0, 1fr); }
   .rail { position: sticky; top: 0; align-self: start; }
   .stage { grid-template-columns: minmax(0, 1fr); }
   .work, .panel-scroll { overflow: visible; }
   .panel { margin: 0 12px 12px; }
 }
 @media (max-width: 720px) {
-  .shell { display: block; width: calc(100% - 16px); margin: 8px auto; border-radius: 24px; }
-  .stage { border-radius: 24px; }
+  .shell { display: block; }
+  .stage { border-radius: 24px 24px 0 0; }
   .rail { position: static; flex-direction: row; justify-content: space-between; padding: 12px 18px; }
   .rail ol { display: flex; gap: 14px; }
   .rail a span { width: 40px; height: 40px; }
