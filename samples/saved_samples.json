@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Complete",
+    "message": "Hi, need 50 pcs of this bracket in black PLA, 80 x 40 x 20 mm, by Friday. What will it cost?",
+    "fields": {
+      "quantity": {"value": 50, "evidence": "50 pcs"},
+      "material": {"value": "PLA", "evidence": "PLA"},
+      "colour": {"value": "black", "evidence": "black"},
+      "size": {"value": "80 x 40 x 20 mm", "evidence": "80 x 40 x 20 mm"},
+      "deadline": {"value": "Friday", "evidence": "by Friday"}
+    },
+    "gcode": "prusaslicer_sample.gcode",
+    "pieces_per_plate": 1
+  },
+  {
+    "name": "Missing details",
+    "message": "Hello, can you print this phone stand for me in white? It should be about 12 cm tall. How much would it be?",
+    "fields": {
+      "quantity": {"value": null, "evidence": null},
+      "material": {"value": null, "evidence": null},
+      "colour": {"value": "white", "evidence": "white"},
+      "size": {"value": "about 12 cm tall", "evidence": "about 12 cm tall"},
+      "deadline": {"value": null, "evidence": null}
+    },
+    "gcode": "prusaslicer_sample.gcode",
+    "pieces_per_plate": 1
+  },
+  {
+    "name": "Hinglish",
+    "message": "Bhaiya 20 piece chahiye red PETG mein, size 5 cm ka, Monday tak mil jayega kya? Total kitna lagega?",
+    "fields": {
+      "quantity": {"value": 20, "evidence": "20 piece"},
+      "material": {"value": "PETG", "evidence": "PETG"},
+      "colour": {"value": "red", "evidence": "red"},
+      "size": {"value": "5 cm", "evidence": "5 cm"},
+      "deadline": {"value": "Monday", "evidence": "Monday tak"}
+    },
+    "gcode": "cura_sample.gcode",
+    "pieces_per_plate": 4
+  }
+]

@@ -1,0 +1,324 @@
+{
+  "approved": false,
+  "note": "Draft for review. A list means any of those answers is correct. null means the field should be marked missing. Set approved to true once reviewed.",
+  "enquiries": [
+    {
+      "id": 1,
+      "type": "complete",
+      "message": "Hi, please quote 25 pcs of a cable clip in white PLA, 30 x 15 x 10 mm, needed by 12 March.",
+      "expected": {
+        "quantity": 25,
+        "material": "PLA",
+        "colour": "white",
+        "size": "30 x 15 x 10 mm",
+        "deadline": [
+          "12 March",
+          "by 12 March"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "complete",
+      "message": "Hello, I want 100 keychains in blue PETG. Each one is 5 cm long. Can you deliver by Tuesday?",
+      "expected": {
+        "quantity": 100,
+        "material": "PETG",
+        "colour": "blue",
+        "size": [
+          "5 cm",
+          "5 cm long"
+        ],
+        "deadline": [
+          "Tuesday",
+          "by Tuesday"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "complete",
+      "message": "Need 3 enclosures, ABS, grey, 120mm x 80mm x 45mm. Deadline is 5 April.",
+      "expected": {
+        "quantity": 3,
+        "material": "ABS",
+        "colour": [
+          "grey",
+          "gray"
+        ],
+        "size": "120mm x 80mm x 45mm",
+        "deadline": [
+          "5 April",
+          "by 5 April"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "complete, quantity in words",
+      "message": "Could you print a dozen phone grips in black TPU, 40 mm wide, before Saturday?",
+      "expected": {
+        "quantity": 12,
+        "material": "TPU",
+        "colour": "black",
+        "size": [
+          "40 mm",
+          "40 mm wide"
+        ],
+        "deadline": [
+          "Saturday",
+          "before Saturday",
+          "by Saturday"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "missing quantity",
+      "message": "How much for a lamp shade in white PETG, 20 cm tall, by next Monday?",
+      "expected": {
+        "quantity": null,
+        "material": "PETG",
+        "colour": "white",
+        "size": [
+          "20 cm",
+          "20 cm tall"
+        ],
+        "deadline": [
+          "next Monday",
+          "by next Monday"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "missing material and deadline",
+      "message": "I need 10 red dice towers, 15 cm high. What is the price?",
+      "expected": {
+        "quantity": 10,
+        "material": null,
+        "colour": "red",
+        "size": [
+          "15 cm",
+          "15 cm high"
+        ],
+        "deadline": null
+      }
+    },
+    {
+      "id": 7,
+      "type": "nothing stated",
+      "message": "Hi, do you do 3D printing? I have an STL file. Please share your rates.",
+      "expected": {
+        "quantity": null,
+        "material": null,
+        "colour": null,
+        "size": null,
+        "deadline": null
+      }
+    },
+    {
+      "id": 8,
+      "type": "missing colour and size",
+      "message": "Need 8 gears in ABS by Thursday. File attached.",
+      "expected": {
+        "quantity": 8,
+        "material": "ABS",
+        "colour": null,
+        "size": null,
+        "deadline": [
+          "Thursday",
+          "by Thursday"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "vague quantity, material and deadline",
+      "message": "Need a few brackets in some strong plastic, black, 6 cm long, ASAP.",
+      "expected": {
+        "quantity": null,
+        "material": null,
+        "colour": "black",
+        "size": [
+          "6 cm",
+          "6 cm long"
+        ],
+        "deadline": null
+      }
+    },
+    {
+      "id": 10,
+      "type": "spelling mistakes",
+      "message": "helo i ned 15 peices of hook in blak PLA, size 4 cm, by wensday pls",
+      "expected": {
+        "quantity": 15,
+        "material": "PLA",
+        "colour": "black",
+        "size": "4 cm",
+        "deadline": [
+          "Wednesday",
+          "by Wednesday"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "spelling mistakes",
+      "message": "Pls qoute 40 nos planter in gren petg 8cm x 8cm x 10cm, requird by 20 Febuary",
+      "expected": {
+        "quantity": 40,
+        "material": "PETG",
+        "colour": "green",
+        "size": "8cm x 8cm x 10cm",
+        "deadline": [
+          "20 February",
+          "by 20 February"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "spelling mistakes, missing deadline",
+      "message": "want 6 pcs helmet stnad in yelow ABS, 25 cm hight. wat is cost",
+      "expected": {
+        "quantity": 6,
+        "material": "ABS",
+        "colour": "yellow",
+        "size": [
+          "25 cm",
+          "25 cm height",
+          "25 cm high"
+        ],
+        "deadline": null
+      }
+    },
+    {
+      "id": 13,
+      "type": "Hinglish",
+      "message": "Bhai 30 piece chahiye kaale rang mein, PLA, 7 cm ka size, Friday tak de doge?",
+      "expected": {
+        "quantity": 30,
+        "material": "PLA",
+        "colour": "black",
+        "size": "7 cm",
+        "deadline": [
+          "Friday",
+          "by Friday"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "Hinglish, missing material",
+      "message": "Namaste, 12 name plate banwane hain safed colour mein, 20 x 8 cm, Sunday se pehle chahiye.",
+      "expected": {
+        "quantity": 12,
+        "material": null,
+        "colour": "white",
+        "size": "20 x 8 cm",
+        "deadline": [
+          "before Sunday",
+          "Sunday",
+          "by Sunday"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "Hinglish, missing quantity and size",
+      "message": "Laal PETG mein bottle holder ka kya rate hai? Budhwar tak chahiye.",
+      "expected": {
+        "quantity": null,
+        "material": "PETG",
+        "colour": "red",
+        "size": null,
+        "deadline": [
+          "Wednesday",
+          "by Wednesday"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "Hinglish, quantity in words",
+      "message": "Mujhe pachaas keychain chahiye neele PLA mein, 4 cm, kal tak ho jayega?",
+      "expected": {
+        "quantity": 50,
+        "material": "PLA",
+        "colour": "blue",
+        "size": "4 cm",
+        "deadline": [
+          "tomorrow",
+          "by tomorrow"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "type": "corrected quantity",
+      "message": "Need 20 coasters in black PLA, 9 cm wide, by Monday. Sorry, make that 35 coasters.",
+      "expected": {
+        "quantity": 35,
+        "material": "PLA",
+        "colour": "black",
+        "size": [
+          "9 cm",
+          "9 cm wide"
+        ],
+        "deadline": [
+          "Monday",
+          "by Monday"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "corrected material and colour",
+      "message": "Please quote 5 vases in white PLA, 18 cm tall, by 30 June. Actually change it to PETG, and in green instead of white.",
+      "expected": {
+        "quantity": 5,
+        "material": "PETG",
+        "colour": "green",
+        "size": [
+          "18 cm",
+          "18 cm tall"
+        ],
+        "deadline": [
+          "30 June",
+          "by 30 June"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "unresolved quantity conflict",
+      "message": "Subject: 10 pcs needed. Hi, please print 15 pcs of the attached part in grey ABS, 50 mm, by Friday.",
+      "expected": {
+        "quantity": null,
+        "material": "ABS",
+        "colour": [
+          "grey",
+          "gray"
+        ],
+        "size": "50 mm",
+        "deadline": [
+          "Friday",
+          "by Friday"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "unresolved colour and deadline conflict",
+      "message": "Quote for 60 tokens in TPU, 3 cm. My partner says red and I say blue, we have not decided. Need it by Tuesday or maybe Thursday, not sure yet.",
+      "expected": {
+        "quantity": 60,
+        "material": "TPU",
+        "colour": null,
+        "size": "3 cm",
+        "deadline": null
+      }
+    }
+  ]
+}

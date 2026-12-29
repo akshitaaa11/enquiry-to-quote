@@ -30,11 +30,13 @@ flowchart LR
 ```
 
 1. **Extract.** The LLM returns quantity, material, colour, size and deadline, each with the exact words it came from.
-2. **Check.** If the quoted words do not appear in the message, the field is marked missing.
+2. **Check.** If the quoted words are not an exact part of the message, the field is marked missing. The evidence is highlighted in the message.
 3. **Parse.** Print time and filament use are read from comments the slicer wrote into the G-code.
-4. **Review.** The user can correct every field before a price is calculated.
+4. **Review.** Every field, plate value and rate can be edited, and the quote updates straight away.
 5. **Quote.** A plain Python function calculates the price using the shop's own rates.
-6. **Reply.** The app drafts a quote, or asks for the missing details. It never sends anything.
+6. **Reply.** If quantity or material is missing, the draft asks for the missing details and gives no price. Otherwise it is a quote, which also asks for any missing colour, size or deadline. The user edits and approves it, then copies it. The app never sends anything.
+
+The screen has three steps: **Understand**, **Calculate** and **Reply**. Three buttons marked "Saved sample" (complete, missing details and Hinglish) show the whole flow without an API key. Their details were prepared by hand, not by the model.
 
 ## Pricing
 
@@ -80,11 +82,15 @@ GST and delivery are not included.
 | PrusaSlicer | `; estimated printing time (normal mode) = 1h 30m 0s` | `; filament used [g] = 25.0` |
 | Cura | `;TIME:5400` | `;Filament used: 8.4m`, converted to grams |
 
-If the values are not found, the user enters them manually. The app does not estimate them.
+Cura gives filament length, not weight. The app converts it with a filament diameter (1.75 mm to start) and a typical density for PLA, PETG, ABS or TPU. Both are shown and can be edited. For any other material, the user enters the density.
+
+If a value is not found, the user enters it manually. The app does not estimate it. This also applies to files that use more than one filament, and to binary G-code (`.bgcode`), which is not supported. Pieces per plate is always entered by the user.
+
+The files in `samples/` are short, handwritten examples of each format, not real prints.
 
 ## Evaluation
 
-The extractor is tested on 20 enquiries with 5 fields each, giving 100 fields. I wrote the enquiries myself. They include missing details, spelling mistakes, Hinglish and conflicting instructions.
+**Not run yet.** The test set has 20 enquiries with 5 fields each, giving 100 fields. The enquiries were drafted with Claude Code and are waiting for my review. They include missing details, spelling mistakes, Hinglish and conflicting instructions.
 
 | Field | Correct out of 20 |
 |---|---|
@@ -97,15 +103,17 @@ The extractor is tested on 20 enquiries with 5 fields each, giving 100 fields. I
 
 **What it got wrong:** `TODO: describe real failures from the evaluation run`
 
-To reproduce:
+To run it, review `data/enquiries.json`, set `"approved"` to `true`, and add a Gemini key as described below. Then:
 
 ```bash
 python evaluate.py
 ```
 
+The script makes 20 Gemini calls and lists every mistake. Case and spacing are ignored when answers are compared, and some fields accept more than one wording. If any call still fails after retries, it prints no score.
+
 ## Run it locally
 
-Requires Python 3.10 or later and a Gemini API key.
+Requires Python 3.11 or later. A Gemini API key is needed only for automatic extraction.
 
 ```bash
 git clone ADD_REPO_URL
@@ -125,7 +133,15 @@ streamlit run app.py
 pytest
 ```
 
-Without a key, the app still works: the order fields are filled in by hand.
+Without a key, or if the API fails, the app still works: the order fields are filled in by hand.
+
+## Deploy on Streamlit Community Cloud
+
+1. Push the repository to GitHub.
+2. At [share.streamlit.io](https://share.streamlit.io), create an app from the repository with `app.py` as the main file.
+3. In the advanced settings, choose Python 3.11 or later and paste the two lines from `secrets.toml` into **Secrets**.
+
+Anyone who can open the app uses your Gemini quota, so set a usage limit on the key or keep the app private.
 
 ## Project structure
 
@@ -137,8 +153,10 @@ pricing.py           Quote calculation
 reply.py             Draft reply templates
 evaluate.py          Runs the 20-enquiry evaluation
 data/enquiries.json  Test enquiries and expected answers
-samples/             Sample G-code files
-tests/               Unit tests
+samples/             Sample G-code files and the three saved samples
+tests/               Unit tests and tests of the full app
+requirements.txt     Pinned dependencies
+.streamlit/          Theme and upload limit (secrets.toml is ignored by Git)
 ```
 
 ## Design decisions
@@ -151,7 +169,7 @@ tests/               Unit tests
 
 - Slicer times are estimates, and real prints can take longer.
 - The evidence check proves the words are in the message, not that they were understood correctly.
-- The evaluation set is small and written by the developer, so real customer messages may give different results.
+- The evaluation set is small and made up for this project, so real customer messages may give different results.
 - It does not check whether a part can be printed or a deadline can be met.
 - Customer messages are sent to an external LLM provider, so avoid entering personal data in the demo.
 
